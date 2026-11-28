@@ -4,12 +4,12 @@ export const SITE = {
   description: "Personal writing by Hamdi Mohamud: faith, family, building and life between Minnesota, Kenya and Somalia.",
 };
 
-// Giscus comments (https://giscus.app). Fill these in after the GitHub repo has Discussions turned on.
+// Giscus comments (https://giscus.app): each post's comments are a GitHub Discussion in this repo.
 export const GISCUS = {
-  repo: "",
-  repoId: "",
-  category: "Comments",
-  categoryId: "",
+  repo: "hamdi2008/hamdimohamud-blog",
+  repoId: "R_kgDOV_aWcg",
+  category: "Announcements",
+  categoryId: "DIC_kwDOV_aWcs4DMLsa",
 };
 
 export const formatDate = (d: Date) =>
