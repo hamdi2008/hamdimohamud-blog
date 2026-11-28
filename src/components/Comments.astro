@@ -1,0 +1,34 @@
+---
+import { GISCUS, formatDate } from "../site";
+interface Props { old?: { author: string; date: Date; text: string }[] }
+const { old = [] } = Astro.props;
+const ready = GISCUS.repo && GISCUS.repoId && GISCUS.categoryId;
+---
+<section class="comments">
+  <h2>Comments</h2>
+  {old.map((c) => (
+    <div class="old-comment">
+      <span class="who">{c.author}</span><span class="when">{formatDate(c.date)}</span>
+      <p>{c.text}</p>
+    </div>
+  ))}
+  {ready && (
+    <script
+      src="https://giscus.app/client.js"
+      data-repo={GISCUS.repo}
+      data-repo-id={GISCUS.repoId}
+      data-category={GISCUS.category}
+      data-category-id={GISCUS.categoryId}
+      data-mapping="pathname"
+      data-strict="1"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="light"
+      data-lang="en"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async
+    ></script>
+  )}
+</section>

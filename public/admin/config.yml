@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# The writing editor at hamdimohamud.com/admin/
+# Sign in with "Sign In with Token" (a GitHub fine-grained token for this repo: Contents read & write).
+backend:
+  name: github
+  repo: hamdi2008/hamdimohamud-blog
+  branch: main
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: src/content/posts
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}} · {{date}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, type: date }
+      - { name: description, label: Short summary (shows on the home page), widget: text, required: false }
+      - { name: cover, label: Cover image, widget: image, required: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: draft, label: Draft (hide from the site), widget: boolean, default: false, required: false }
+      - { name: body, label: Post, widget: markdown }

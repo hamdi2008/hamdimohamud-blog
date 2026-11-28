@@ -1,0 +1,17 @@
+{
+  "redirects": [
+    { "source": "/blog", "destination": "/", "permanent": true },
+    { "source": "/blog/", "destination": "/", "permanent": true },
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/home/", "destination": "/", "permanent": true },
+    { "source": "/contact", "destination": "/about/", "permanent": true },
+    { "source": "/contact/", "destination": "/about/", "permanent": true },
+    { "source": "/feed", "destination": "/rss.xml", "permanent": true },
+    { "source": "/feed/", "destination": "/rss.xml", "permanent": true },
+    { "source": "/category/:path*", "destination": "/", "permanent": true },
+    { "source": "/tag/:path*", "destination": "/", "permanent": true },
+    { "source": "/wp-admin", "destination": "/admin/", "permanent": false },
+    { "source": "/wp-admin/:path*", "destination": "/admin/", "permanent": false },
+    { "source": "/wp-content/uploads/:path*", "destination": "/", "permanent": true }
+  ]
+}

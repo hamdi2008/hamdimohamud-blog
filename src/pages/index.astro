@@ -1,0 +1,14 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import PostList from "../components/PostList.astro";
+import { SITE } from "../site";
+const posts = (await getCollection("posts", (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base>
+  <section class="intro">
+    <h1>Hamdi <em>writes</em></h1>
+    <p>{SITE.tagline}</p>
+  </section>
+  <PostList posts={posts} />
+</Base>

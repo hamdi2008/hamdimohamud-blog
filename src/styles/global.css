@@ -1,0 +1,56 @@
+@font-face { font-family: "Bricolage"; src: url("/fonts/BricolageGrotesque.ttf"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/Inter.ttf"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Serif"; src: url("/fonts/InstrumentSerif-Italic.ttf"); font-style: italic; font-display: swap; }
+
+:root {
+  --bg: #f7f2e8; --ink: #1c1b18; --muted: #6b6758; --olive: #5e6b2f; --deep: #2f3618;
+  --clay: #e8622c; --line: #e4dccb; --card: #fffdf8;
+  --read: 680px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.7 "Inter", system-ui, sans-serif; }
+a { color: var(--olive); text-underline-offset: 3px; }
+a:hover { color: var(--clay); }
+img { max-width: 100%; height: auto; display: block; }
+
+.site-header, main, .site-footer { max-width: 920px; margin: 0 auto; padding: 0 22px; }
+.site-header { display: flex; align-items: center; justify-content: space-between; padding-top: 28px; padding-bottom: 28px; }
+.brand { font: 800 26px/1 "Bricolage", sans-serif; color: var(--ink); text-decoration: none; letter-spacing: -.02em; }
+.brand em { font: italic 400 30px "Serif", serif; color: var(--olive); }
+.site-header nav { display: flex; gap: 22px; font-size: 16px; }
+.site-header nav a { color: var(--ink); text-decoration: none; }
+.site-header nav a:hover { color: var(--clay); }
+.site-footer { border-top: 1px solid var(--line); margin-top: 80px; padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size: 15px; }
+
+.intro { padding: 30px 0 46px; max-width: var(--read); }
+.intro h1 { font: 800 clamp(40px, 7vw, 64px)/1.02 "Bricolage", sans-serif; letter-spacing: -.035em; margin: 0 0 16px; }
+.intro h1 em { font: italic 400 1.08em "Serif", serif; color: var(--olive); }
+.intro p { color: var(--muted); font-size: 19px; margin: 0; }
+
+.post-list { display: grid; gap: 26px; padding: 0; margin: 0; list-style: none; }
+.post-card a { display: grid; grid-template-columns: 220px 1fr; gap: 26px; align-items: center; text-decoration: none; color: inherit;
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; transition: transform .15s, box-shadow .15s; }
+.post-card a:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(47,54,24,.08); }
+.post-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; }
+.post-card h2 { font: 700 24px/1.2 "Bricolage", sans-serif; margin: 4px 0 8px; letter-spacing: -.01em; }
+.post-card p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
+.post-card time, .post-meta { font-size: 14px; color: var(--muted); letter-spacing: .02em; }
+@media (max-width: 640px) { .post-card a { grid-template-columns: 1fr; } }
+
+.post { max-width: var(--read); margin: 0 auto; }
+.post h1 { font: 800 clamp(34px, 6vw, 50px)/1.08 "Bricolage", sans-serif; letter-spacing: -.03em; margin: 10px 0 14px; }
+.post .cover { border-radius: 18px; margin: 26px 0 34px; width: 100%; max-height: 460px; object-fit: cover; }
+.prose h2 { font: 700 28px/1.25 "Bricolage", sans-serif; margin: 42px 0 10px; }
+.prose p { margin: 0 0 1.25em; }
+.prose blockquote { margin: 1.5em 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--olive); color: var(--muted); font-style: italic; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+
+.comments { margin-top: 60px; border-top: 1px solid var(--line); padding-top: 26px; }
+.comments h2 { font: 700 24px "Bricolage", sans-serif; margin: 0 0 18px; }
+.old-comment { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; font-size: 16px; }
+.old-comment .who { font-weight: 600; } .old-comment .when { color: var(--muted); font-size: 14px; margin-left: 8px; }
+.old-comment p { margin: 8px 0 0; }
+
+.page { max-width: var(--read); margin: 0 auto; }
+.page h1 { font: 800 48px/1.05 "Bricolage", sans-serif; letter-spacing: -.03em; }
